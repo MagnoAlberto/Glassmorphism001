@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Summary Window</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6", // Blue-500
+                        "background-light": "#f3f4f6", // Gray-100
+                        "background-dark": "#111827", // Gray-900
+                        "glass-border": "rgba(255, 255, 255, 0.2)",
+                        "glass-surface": "rgba(20, 20, 20, 0.4)",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+body {
+    font-family: "Inter", sans-serif;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDRFt3QwzY1ZrMUkGtnrHT7x_Ok7trMGbcadW_BLKQzFQ4Was_mSBGzfeHkxf349qhSy_R4y_EslPH9520Gkq2cyaPPoNyz84aD17xJmMpnCQYoSHaZVY8_bv25LEkeiEXieInmWsujmxuwT6rBaAedivzFc64eXZ6CQ2XwKgkJz_lyXjQL2Y5vTALcv6TavlbCj75VPL9kG9TAfGqBFOZvQgaMiWbhmCmKj1pYtUw-_wG9wIcEp7yT7SXaNGQqNx-5vWatKNceGEJr);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+.glass-panel {
+    background: rgba(30, 30, 30, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3)
+}
+.glass-highlight {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%)
+}
+</style>
+</head>
+<body class="h-screen w-screen bg-background-light dark:bg-background-dark text-white relative">
+<div class="glass-panel glass-highlight rounded-2xl w-[400px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-shadow duration-300 hover:shadow-2xl" id="financial-summary-window">
+<div class="absolute top-0 left-0 right-0 h-6 z-50 cursor-move group flex justify-center items-center rounded-t-2xl hover:bg-white/5 transition-colors" id="drag-handle">
+<div class="w-12 h-1 bg-white/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
+</div>
+<div class="px-6 py-4 border-b border-white/10 flex items-center justify-between pt-7">
+<div class="flex items-center gap-3">
+<span class="material-icons text-white/80 text-lg">analytics</span>
+<h2 class="text-lg font-semibold tracking-wide text-white">Resumo Financeiro</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-white/50 hover:text-white transition-colors relative z-50">
+<span class="material-icons text-sm">remove</span>
+</button>
+<button class="text-white/50 hover:text-white transition-colors relative z-50">
+<span class="material-icons text-sm">close</span>
+</button>
+</div>
+</div>
+<div class="p-6 space-y-6">
+<p class="text-sm text-gray-300 font-light">
+            Visão geral das movimentações recentes do mês atual.
+        </p>
+<div class="grid grid-cols-1 gap-4">
+<div class="bg-white/5 rounded-xl p-4 border border-white/5 hover:bg-white/10 transition-colors group">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="p-1.5 bg-emerald-500/20 rounded-lg">
+<span class="material-icons text-emerald-400 text-sm">trending_up</span>
+</div>
+<span class="text-sm font-medium text-gray-300">Receita</span>
+</div>
+<span class="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">+12.5%</span>
+</div>
+<div class="text-2xl font-bold text-white tracking-tight">
+                    R$ 145.280,00
+                </div>
+<div class="w-full bg-gray-700/50 rounded-full h-1 mt-3 overflow-hidden">
+<div class="bg-emerald-500 h-1 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="bg-white/5 rounded-xl p-4 border border-white/5 hover:bg-white/10 transition-colors group">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="p-1.5 bg-rose-500/20 rounded-lg">
+<span class="material-icons text-rose-400 text-sm">trending_down</span>
+</div>
+<span class="text-sm font-medium text-gray-300">Despesa</span>
+</div>
+<span class="text-xs text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full">-2.1%</span>
+</div>
+<div class="text-2xl font-bold text-white tracking-tight">
+                    R$ 54.320,00
+                </div>
+<div class="w-full bg-gray-700/50 rounded-full h-1 mt-3 overflow-hidden">
+<div class="bg-rose-500 h-1 rounded-full" style="width: 35%"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
+<div>
+<span class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Saldo Líquido</span>
+</div>
+<div class="text-right">
+<span class="text-xl font-bold text-white">R$ 90.960,00</span>
+</div>
+</div>
+<button class="w-full mt-2 bg-primary hover:bg-blue-600 text-white font-medium py-2.5 px-4 rounded-lg transition-all duration-200 shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2">
+<span>Ver Detalhes</span>
+<span class="material-icons text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="absolute top-10 left-10 w-64 h-32 glass-panel rounded-xl opacity-40 -z-10 transform -rotate-6"></div>
+<div class="absolute bottom-20 right-20 w-80 h-48 glass-panel rounded-xl opacity-40 -z-10 transform rotate-3"></div>
+<script>
+    // Make the window draggable via the handle
+    const draggableElement = document.getElementById("financial-summary-window");
+    const dragHandle = document.getElementById("drag-handle");
+    let isDragging = false;
+    let startX, startY, initialLeft, initialTop;
+    // Attach event to the handle only
+    dragHandle.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        // Get current position
+        const rect = draggableElement.getBoundingClientRect();
+        initialLeft = rect.left;
+        initialTop = rect.top;
+        // Visual feedback
+        dragHandle.style.cursor = "grabbing";
+        document.body.style.cursor = "grabbing";
+        // Prevent default selection behavior
+        e.preventDefault();
+    });
+    document.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        // When drag starts, remove the centered transform to rely on absolute positioning
+        if(draggableElement.classList.contains('-translate-x-1/2')) {
+            draggableElement.classList.remove('-translate-x-1/2', '-translate-y-1/2');
+            draggableElement.style.left = `${initialLeft}px`;
+            draggableElement.style.top = `${initialTop}px`;
+        }
+        draggableElement.style.left = `${initialLeft + dx}px`;
+        draggableElement.style.top = `${initialTop + dy}px`;
+    });
+    document.addEventListener("mouseup", () => {
+        if (isDragging) {
+            isDragging = false;
+            dragHandle.style.cursor = "move";
+            document.body.style.cursor = "default";
+        }
+    });
+</script>
+
+</body></html>
